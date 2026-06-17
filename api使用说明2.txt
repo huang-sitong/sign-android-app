@@ -1,0 +1,49 @@
+一、接口说明
+1.查询某个学生的某门课程的签到率
+URL:https://frp-gas.com:34814/api/search/attendance/student
+方法:GET
+请求参数（RequestParam）：
+studentId
+courseId
+请求头(RequestHeader）：
+userId（教师 ID，从登录响应中获取）
+Authorization: Bearer {token}
+请求例子：https://frp-gas.com:34814/api/search/attendance/student?studentId=2&courseId=1
+返回预期：
+{
+    "signedCount": 4,
+    "attendanceRate": 26.67
+}
+2.查询某门课程的多项签到任务的签到情况（返回多个结果）
+URL:https://frp-gas.com:34814/api/search/attendance/tasks
+方法：GET
+请求参数：
+courseId
+请求头：
+userId（教师 ID，从登录响应中获取）
+Authorization: Bearer {token}
+请求例子：https://frp-gas.com:34814/api/search/attendance/tasks?courseId=1
+返回预期：
+[
+    {
+        "createTime": "2025-07-05T19:17:32",
+        "signedCount": 1,
+        "attendanceRate": 50.0,
+        "taskId": 1
+    },
+    {
+        "createTime": "2025-07-05T12:17:20",
+        "signedCount": 0,
+        "attendanceRate": 0.0,
+        "taskId": 2
+    },
+    {
+        "createTime": "2025-07-05T16:04:40",
+        "signedCount": 1,
+        "attendanceRate": 50.0,
+        "taskId": 3
+    }
+]
+二、注意事项
+1.时间格式
+接口中涉及的时间参数（如 startTime、endTime）需使用 LocalDateTime格式（例如：2025-07-08T09:00:00）。  

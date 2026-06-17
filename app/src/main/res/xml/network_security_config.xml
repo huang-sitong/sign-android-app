@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <domain-config>
+        <domain includeSubdomains="true">frp-gas.com</domain>
+        <trust-anchors>
+            <certificates src="@raw/sakura_ca" /> <!-- 放入下载的CA证书 -->
+        </trust-anchors>
+    </domain-config>
+</network-security-config>
