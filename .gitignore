@@ -1,4 +1,5 @@
 *.iml
+.others
 .gradle
 .idea
 /local.properties
